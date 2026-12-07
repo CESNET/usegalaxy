@@ -25,6 +25,7 @@ csnt_edam_panel_views: operations,topics
 csnt_default_panel_view: all_tools
 csnt_allow_path_paste: true
 csnt_allow_user_deletion: true
+csnt_calculate_dataset_hash: always
 
 pulsar:
   user_name: galaxyumsa
