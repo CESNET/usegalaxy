@@ -11,6 +11,9 @@ csnt_default_panel_view: all_tools
 csnt_require_login: false
 csnt_registered_user_jobs_limit: 100
 csnt_gunicorn_workers: 2
+csnt_calculate_dataset_hash: always
+
+postgresql_backup_keep: 3
 
 shed_tools_shadowing: true
 enable_tiaas: true
