@@ -220,6 +220,18 @@ tools:
     scheduling:
       require:
         - gpu
+  toolshed.g2.bx.psu.edu/repos/galaxy-australia/dorado/dorado/.*:
+    # resources taken from Galaxy Australia; --nv is set by the tpv_pulsar_gpu destination
+    cores: 8
+    mem: 69
+    gpus: 1
+    context:
+      gpu_mem: 16
+      walltime: 24
+      queue: galaxy_gpu
+    scheduling:
+      require:
+        - gpu
   ucsc_table_direct1:
     inherits: local_running_tools
   __DATA_FETCH__:
