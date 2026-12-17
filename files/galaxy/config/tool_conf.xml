@@ -6,6 +6,7 @@
   <section id="data_source_tools" name="External Data">
     <tool file="data_source/ucsc_tablebrowser.xml" />
     <tool file="data_source/ucsc_tablebrowser_archaea.xml" hidden="true" />
+    <tool file="data_source/ebi_sra.xml" />
     <tool file="data_source/fly_modencode.xml" hidden="true" />
     <tool file="data_source/flymine.xml" hidden="true" />
     <tool file="data_source/modmine.xml" hidden="true" />
@@ -23,8 +24,19 @@
     <tool file="data_export/export_remote.xml" />
   </section>
   <section id="collection_operations" name="Collection Operations">
-    <tool file="${model_tools_path}/unzip_collection.xml" />
-    <tool file="${model_tools_path}/zip_collection.xml" />
+    <label id="collection_build" text="Build" />
+    <tool file="${model_tools_path}/build_list.xml" />
+    <tool file="${model_tools_path}/build_list_1.2.0.xml" />
+    <tool file="${model_tools_path}/duplicate_file_to_collection.xml" />
+    <tool file="${model_tools_path}/convert_sample_sheet.xml" />
+
+    <label id="collection_restructure" text="Restructure" />
+    <tool file="${model_tools_path}/flatten_collection.xml" />
+    <tool file="${model_tools_path}/nest_collection.xml" />
+    <tool file="${model_tools_path}/merge_collection.xml" />
+    <tool file="${model_tools_path}/split_paired_and_unpaired.xml" />
+
+    <label id="collection_filter" text="Filter" />
     <tool file="${model_tools_path}/filter_failed_collection.xml" />
     <tool file="${model_tools_path}/filter_failed_collection_1.1.0.xml" />
     <tool file="${model_tools_path}/filter_empty_collection.xml" />
@@ -33,25 +45,29 @@
     <tool file="${model_tools_path}/filter_null_1.1.0.xml" />
     <tool file="${model_tools_path}/keep_success_collection.xml" />
     <tool file="${model_tools_path}/keep_success_collection_1.1.0.xml" />
-    <tool file="${model_tools_path}/flatten_collection.xml" />
-    <tool file="${model_tools_path}/nest_collection.xml" />
-    <tool file="${model_tools_path}/merge_collection.xml" />
-    <tool file="${model_tools_path}/relabel_from_file.xml" />
     <tool file="${model_tools_path}/filter_from_file.xml" />
-    <tool file="${model_tools_path}/sort_collection_list.xml" />
-    <tool file="${model_tools_path}/harmonize_two_collections_list.xml" />
+    <tool file="${model_tools_path}/filter_from_file_1.1.0.xml" />
+
+    <label id="collection_pair_combine" text="Pair and Combine" />
+    <tool file="${model_tools_path}/zip_collection.xml" />
+    <tool file="${model_tools_path}/unzip_collection.xml" />
     <tool file="${model_tools_path}/cross_product_flat.xml" />
     <tool file="${model_tools_path}/cross_product_nested.xml" />
+    <tool file="${model_tools_path}/harmonize_two_collections_list.xml" />
+
+    <label id="collection_sort_label" text="Sort and Label" />
+    <tool file="${model_tools_path}/sort_collection_list.xml" />
+    <tool file="${model_tools_path}/relabel_from_file.xml" />
     <tool file="${model_tools_path}/tag_collection_from_file.xml" />
-    <tool file="${model_tools_path}/apply_rules.xml" />
-    <tool file="${model_tools_path}/build_list.xml" />
-    <tool file="${model_tools_path}/build_list_1.2.0.xml" />
-    <tool file="${model_tools_path}/sample_sheet_to_tabular.xml" />
+
+    <label id="collection_extract" text="Extract" />
     <tool file="${model_tools_path}/extract_dataset.xml" />
-    <tool file="${model_tools_path}/duplicate_file_to_collection.xml" />
+    <tool file="${model_tools_path}/sample_sheet_to_tabular.xml" />
+    <tool file="${model_tools_path}/apply_rules.xml" />
   </section>
   <section id="expression_tools" name="Expression Tools">
     <tool file="expression_tools/parse_values_from_file.xml"/>
+    <tool file="expression_tools/pick_value.xml" hidden="true" />
   </section>
   <label id="general_text_label" text="General Text Tools" />
   <section id="text_manipulation" name="Text Manipulation">
@@ -59,6 +75,7 @@
     <tool file="filters/catWrapper.xml" />
     <tool file="filters/cutWrapper.xml" />
     <tool file="filters/mergeCols.xml" hidden="true" />
+    <tool file="filters/condense_characters.xml" />
     <tool file="filters/convert_characters.xml" />
     <tool file="filters/CreateInterval.xml" />
     <tool file="filters/cutWrapper.xml" />
@@ -75,7 +92,7 @@
   <section id="filter_and_sort" name="Filter and Sort">
     <tool file="stats/filtering_1_1_0.xml" />
     <tool file="stats/filtering.xml" />
-    <tool file="filters/sorter.xml" />
+    <tool file="filters/sorter.xml" hidden="true" />
     <tool file="filters/grep.xml" />
     <tool file="filters/grep_1.0.1.xml"/>
     <tool file="filters/gff/extract_GFF_Features.xml" hidden="true" />
@@ -90,18 +107,13 @@
   </section>
   <label id="genomic_manip_label" text="Genomic File Manipulation" />
   <section id="convert_formats" name="Convert Formats">
-    <tool file="filters/axt_to_concat_fasta.xml" hidden="true" />
-    <tool file="filters/axt_to_fasta.xml" hidden="true" />
-    <tool file="filters/axt_to_lav.xml" hidden="true" />
     <tool file="filters/bed2gff.xml" hidden="true" />
     <tool file="filters/gff2bed.xml" hidden="true" />
-    <tool file="filters/lav_to_bed.xml" hidden="true" />
     <tool file="maf/maf_to_bed.xml" hidden="true" />
     <tool file="maf/maf_to_interval.xml" hidden="true" />
     <tool file="maf/maf_to_fasta.xml" hidden="true" />
     <tool file="filters/wiggle_to_simple.xml" hidden="true" />
     <tool file="filters/sff_extractor.xml" hidden="true" />
-    <tool file="filters/gtf2bedgraph.xml" hidden="true" />
     <tool file="filters/wig_to_bigwig.xml" hidden="true" />
     <tool file="filters/bed_to_bigbed.xml" hidden="true" />
     <tool file="extract/liftOver_wrapper.xml" hidden="true" />
@@ -110,8 +122,6 @@
   </section>
   <section id="fetch_sequences___alignments" name="Fetch Sequences / Alignments">
     <tool file="maf/interval2maf_pairwise.xml" hidden="true" />
-    <tool file="maf/interval2maf.xml" hidden="true" />
-    <tool file="maf/maf_split_by_species.xml" hidden="true" />
     <tool file="maf/interval_maf_to_merged_fasta.xml" hidden="true" />
     <tool file="maf/genebed_maf_to_fasta.xml" hidden="true" />
     <tool file="maf/maf_stats.xml" hidden="true" />
@@ -121,12 +131,6 @@
     <tool file="maf/maf_by_block_number.xml" hidden="true" />
     <tool file="maf/maf_reverse_complement.xml" hidden="true" />
     <tool file="maf/maf_filter.xml" hidden="true" />
-  </section>
-  <section id="mapping" name="Mapping" version="">
-    <tool file="sr_mapping/bfast_wrapper.xml" hidden="true" />
-    <tool file="sr_mapping/PerM.xml" hidden="true" />
-    <tool file="sr_mapping/srma_wrapper.xml" hidden="true" />
-    <tool file="sr_mapping/mosaik.xml" hidden="true" />
   </section>
   <section id="phenotype_association" name="Phenotype Association">
     <tool file="phenotype_association/linkToGProfile.xml" hidden="true" />
@@ -139,8 +143,8 @@
     <tool file="filters/uniq.xml" />
   </section>
   <section id="graph_display_data" name="Graph/Display Data">
-    <tool file="plotting/bar_chart.xml" />
-    <tool file="plotting/boxplot.xml" />
+    <tool file="plotting/bar_chart.xml" hidden="true" />
+    <tool file="plotting/boxplot.xml" hidden="true" />
     <tool file="maf/vcf_to_maf_customtrack.xml" hidden="true" />
   </section>
 </toolbox>
