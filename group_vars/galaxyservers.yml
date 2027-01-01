@@ -375,6 +375,7 @@ nginx_selinux_allow_local_connections: true
 nginx_servers:
   - redirect-ssl
 nginx_ssl_servers:
+  - reject_unknown_hosts
   - galaxy
 #  - sentry
 nginx_enable_default_server: false

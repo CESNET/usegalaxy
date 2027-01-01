@@ -1,0 +1,14 @@
+##
+## This file is maintained by Ansible - CHANGES WILL BE OVERWRITTEN
+##
+
+# Requests for a host that no server block names end here instead of reaching Galaxy. This is an SSL vhost so that the
+# nginx role installs and config tests it together with the galaxy vhost that no longer claims default_server.
+# ssl_reject_handshake requires nginx >= 1.19.4.
+server {
+	listen        443 ssl default_server;
+	listen        [::]:443 ssl default_server;
+	server_name   _;
+	ssl_reject_handshake on;
+	return        444;
+}

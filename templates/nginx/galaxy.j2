@@ -15,8 +15,9 @@ server {
     {% endif %}
 {% endblock root %}
 
-	listen        443 ssl default_server;
-	listen        [::]:443 ssl default_server;
+	# not default_server: reject_unknown_hosts catches requests for any other Host/SNI
+	listen        443 ssl;
+	listen        [::]:443 ssl;
 	server_name   "{{ inventory_hostname }}";
 
 	# Our log files will go to journalctl
@@ -41,16 +42,13 @@ server {
 		# Rate limiting - relaxed zone for general traffic
 		limit_req zone=galaxy_relaxed burst=40 nodelay;
 
-		# Remove any forwarded headers that clients might have sent
-		proxy_set_header X-Forwarded-For "";
-		proxy_set_header X-Forwarded-Proto "";
-		proxy_set_header X-Forwarded-Host "";
-
-		# Set the headers with trusted values
-		proxy_set_header Host $http_host;
+		# Set the headers with trusted values; proxy_set_header replaces any value the client sent
+		proxy_set_header Host $host;
 		proxy_set_header X-Forwarded-For $remote_addr;
 		proxy_set_header X-Forwarded-Proto $scheme;
 		proxy_set_header X-Forwarded-Host $host;
+		# Galaxy's XForwardedHostMiddleware trusts X-URL-Scheme from any sender
+		proxy_set_header X-URL-Scheme "";
 		proxy_set_header Upgrade $http_upgrade;
 		proxy_set_header Connection "upgrade";
 
@@ -94,6 +92,8 @@ server {
         #DEMON: Not sure if we still need this
         location /api/upload/hooks {
                 rewrite ^/api/upload/hooks(.*)$ {{ csnt_galaxy_url_prefix }}/api/upload/hooks$1 break;
+                # reject_unknown_hosts refuses handshakes without SNI
+                proxy_ssl_server_name on;
                 proxy_pass https://{{ inventory_hostname }};
         }
     {% endif %}
@@ -178,6 +178,7 @@ server {
 		proxy_pass http://{{ galaxy_config.gravity.reports.bind }}:/;
 		proxy_set_header X-Forwarded-Host $host;
 		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_set_header X-URL-Scheme "";
 	}
 {% endif %}
 {% endblock reports %}
